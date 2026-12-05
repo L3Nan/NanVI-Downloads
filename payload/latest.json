@@ -1,0 +1,11 @@
+{
+  "platforms": {
+    "windows-x86_64": {
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRU0E2eXBrWEtuQmNWOWhLc0R1V2l2RFBqUTBoa2NOUlBkQ0FITHBDL1p5MkF0aUIvaVk2SWs1TnQwS0x6MFJFUHhBSU5yZjJHKzBSMnA3UGtSelM3MDZUYXBYbERVWlE0PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2NDQzOTY3CWZpbGU6TmFuVklfMC4xLjJfeDY0LXNldHVwLmV4ZQl2ZXJzaW9uOjAuMS4yCmJReTlVRy92VWdJdkxvZ2w2TU5KQkwxNGV6S3cvSk9uc3RDUE5XOENNc3gwTTVvQi9RM1M5amxXTUVqREVlZFVhbVpZQkYwVVIzNHdGbkRPeFRTM0NBPT0K",
+      "url": "https://github.com/L3Nan/NanVI-Downloads/releases/download/v0.1.2/NanVI_0.1.2_x64-setup.exe"
+    }
+  },
+  "notes": "• Configure seu nome de jogador uma vez e reutilize-o nas próximas salas.\n• Veja os perfis dos participantes e salve contatos na Comunidade.\n• A área Online encontra servidores NanVI no Radmin, exibe salas públicas e mostra os jogadores conectados ao servidor.\n• Hospede uma sessão pelo launcher com o servidor incluído no pacote portátil.\n• O logo do NanVI ganha brilho e movimento 3D.\n• A central de downloads exibe as novidades da versão. A edição instalada por um canal oficial pode baixar atualizações assinadas com um clique.",
+  "version": "0.1.2",
+  "pub_date": "2026-12-05T04:12:47Z"
+}
