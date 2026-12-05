@@ -1,0 +1,53 @@
+name: Publicar entrega assinada
+
+on:
+  push:
+    branches: ['delivery/v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicacao-nanvi
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validar e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME#delivery/}"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          version="${tag#v}"
+          installer="NanVI_${version}_x64-setup.exe"
+          manifest=payload/latest.json
+          expected="https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$installer"
+          jq -e --arg v "$version" --arg url "$expected" --arg sig "$(cat "payload/$installer.sig")" '
+            .version == $v and .platforms["windows-x86_64"].url == $url and
+            .platforms["windows-x86_64"].signature == $sig and ($sig | length > 0)
+          ' "$manifest" >/dev/null
+          if gh release view "$tag" --json isDraft > "$RUNNER_TEMP/release.json" 2>/dev/null; then
+            if [[ "$(jq -r .isDraft "$RUNNER_TEMP/release.json")" != true ]]; then
+              echo 'Versão já publicada.'
+              exit 0
+            fi
+            gh release upload "$tag" "payload/$installer" "payload/$installer.sig" "$manifest" --clobber
+          else
+            jq -r .notes "$manifest" > "$RUNNER_TEMP/notes.md"
+            gh release create "$tag" "payload/$installer" "payload/$installer.sig" "$manifest" \
+              --target main --draft --title "NanVI $version" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          latest="$(gh release view --json tagName --jq .tagName 2>/dev/null || true)"
+          if [[ -n "$latest" && "$latest" != "$tag" && "$(printf '%s\n%s\n' "$tag" "$latest" | sort -V | tail -1)" == "$latest" ]]; then
+            gh release edit "$tag" --draft=false --latest=false
+          else
+            gh release edit "$tag" --draft=false --latest
+          fi
